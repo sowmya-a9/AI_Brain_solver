@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}8-Puzzle AI Solver — AI Brain Solver{% endblock %}
+
+{% block content %}
+<div class="game-shell">
+  <div class="game-header">
+    <div>
+      <h2>🧩 8-Puzzle AI Solver</h2>
+      <p>Click adjacent tiles or use Arrow Keys to slide toward [1–8], or let A* Search (Manhattan Distance) solve it optimally.</p>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-glass">← Dashboard</a>
+  </div>
+
+  <div class="control-bar">
+    <div class="ctrl-group">
+      <label for="puzzle-diff">Shuffle:</label>
+      <select id="puzzle-diff">
+        <option value="easy">Easy</option>
+        <option value="medium" selected>Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+    </div>
+    <button class="btn btn-glass" id="puzzle-gen">🎲 New Shuffle</button>
+    <button class="btn btn-glass" id="puzzle-hint">💡 Next AI Move</button>
+    <button class="btn btn-primary" id="puzzle-solve">⚡ AI Auto-Solve (A*)</button>
+  </div>
+
+  <div class="telemetry-bar">
+    <div class="telemetry-item">
+      <span class="telemetry-label">Moves Made</span>
+      <span class="telemetry-val" id="puzzle-moves">0</span>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-label">Manhattan Distance</span>
+      <span class="telemetry-val" id="puzzle-manhattan">0</span>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-label">A* Nodes Explored</span>
+      <span class="telemetry-val" id="puzzle-explored">—</span>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-label">A* Solve Time</span>
+      <span class="telemetry-val" id="puzzle-time">—</span>
+    </div>
+  </div>
+
+  <div class="puzzle-layout">
+    <div class="eight-grid" id="eight-grid"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/eight_puzzle.js') }}"></script>
+{% endblock %}

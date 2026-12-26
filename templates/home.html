@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}AI Brain Solver — Interactive Algorithm Studio{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="hero-badge">
+    <span class="pulse-dot"></span>
+    Interactive AI &amp; Algorithm Playground
+  </div>
+  <h1 class="hero-title">
+    Watch <span class="gradient-text">Artificial Intelligence</span><br>
+    Think, Search &amp; Solve
+  </h1>
+  <p class="hero-subtitle">
+    Explore classic computer science algorithms in real time. Challenge Minimax game trees,
+    visualize A* pathfinding, solve Sudoku with MRV backtracking, and master recursive puzzles.
+  </p>
+
+  <div class="hero-actions">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">
+      🚀 Launch AI Studio
+    </a>
+    <a href="{{ url_for('maze_page') }}" class="btn btn-glass btn-lg">
+      🧭 Try Maze Visualizer
+    </a>
+  </div>
+
+  <div class="algo-pills">
+    <span class="algo-pill">MRV Backtracking</span>
+    <span class="algo-pill">A* &amp; Dijkstra</span>
+    <span class="algo-pill">Minimax α-β Pruning</span>
+    <span class="algo-pill">Manhattan Heuristic</span>
+    <span class="algo-pill">Recursive Optimization</span>
+  </div>
+</section>
+
+<section class="features-grid">
+  <div class="feature-card">
+    <div class="feature-icon">⚡</div>
+    <h3>Real-Time Visualization</h3>
+    <p>Don't just see the final answer — watch every frontier node, backtrack step, and disk move animate live.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">📊</div>
+    <h3>Live AI Telemetry</h3>
+    <p>Inspect nodes evaluated, path lengths, execution time in milliseconds, and heuristic distances.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🎮</div>
+    <h3>Play or Let AI Solve</h3>
+    <p>Play manually with hints and conflict detection, or hand the controls over to the AI solver at any moment.</p>
+  </div>
+</section>
+{% endblock %}

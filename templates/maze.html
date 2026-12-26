@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}AI Maze Pathfinder — AI Brain Solver{% endblock %}
+
+{% block content %}
+<div class="game-shell">
+  <div class="game-header">
+    <div>
+      <h2>🧭 AI Maze Pathfinder</h2>
+      <p>Click &amp; drag on the grid to draw/erase walls, choose a search algorithm, and watch the AI explore.</p>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-glass">← Dashboard</a>
+  </div>
+
+  <div class="control-bar">
+    <div class="ctrl-group">
+      <label for="maze-rows">Rows:</label>
+      <input id="maze-rows" type="number" value="19" min="5" max="45" style="width:72px">
+    </div>
+    <div class="ctrl-group">
+      <label for="maze-cols">Cols:</label>
+      <input id="maze-cols" type="number" value="31" min="5" max="65" style="width:72px">
+    </div>
+    <div class="ctrl-group">
+      <label for="maze-style">Maze Type:</label>
+      <select id="maze-style">
+        <option value="backtracker">Perfect Maze</option>
+        <option value="braided">Braided (Loops)</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <label for="maze-algo">Algorithm:</label>
+      <select id="maze-algo">
+        <option value="astar" selected>A* (Manhattan)</option>
+        <option value="dijkstra">Dijkstra</option>
+        <option value="bfs">BFS (Shortest)</option>
+        <option value="greedy">Greedy Best-First</option>
+        <option value="dfs">DFS (Depth-First)</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <label for="maze-speed">Speed:</label>
+      <select id="maze-speed">
+        <option value="0">Instant</option>
+        <option value="8" selected>Fast</option>
+        <option value="24">Medium</option>
+        <option value="55">Slow</option>
+      </select>
+    </div>
+    <button class="btn btn-glass" id="maze-gen">🎲 Generate</button>
+    <button class="btn btn-glass" id="maze-clear-path">🧹 Clear Path</button>
+    <button class="btn btn-primary" id="maze-solve">⚡ Solve Maze</button>
+  </div>
+
+  <div class="telemetry-bar">
+    <div class="telemetry-item">
+      <span class="telemetry-label">Nodes Explored</span>
+      <span class="telemetry-val" id="maze-explored">—</span>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-label">Path Length</span>
+      <span class="telemetry-val" id="maze-length">—</span>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-label">Backend Time</span>
+      <span class="telemetry-val" id="maze-time">—</span>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-label">Algorithm</span>
+      <span class="telemetry-val" id="maze-algo-label">A*</span>
+    </div>
+  </div>
+
+  <div class="maze-canvas-wrap">
+    <canvas id="maze-canvas"></canvas>
+  </div>
+
+  <div class="maze-legend">
+    <div class="legend-item"><span class="legend-swatch" style="background:#3b82f6"></span> Start (0,0)</div>
+    <div class="legend-item"><span class="legend-swatch" style="background:#f43f5e"></span> Goal</div>
+    <div class="legend-item"><span class="legend-swatch" style="background:#818cf8"></span> Wall (Click/Drag to edit)</div>
+    <div class="legend-item"><span class="legend-swatch" style="background:rgba(6,182,212,0.55)"></span> Explored Frontier</div>
+    <div class="legend-item"><span class="legend-swatch" style="background:#10b981"></span> Optimal Path</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/maze.js') }}"></script>
+{% endblock %}

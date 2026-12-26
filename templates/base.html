@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <title>{% block title %}AI Brain Solver — Interactive Algorithm Studio{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="navbar">
+    <a href="{{ url_for('home') }}" class="brand">
+      <span class="brand-icon">🧠</span>
+      <span class="brand-text">AI Brain <span class="accent-text">Solver</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="{{ url_for('home') }}" class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+      <a href="{{ url_for('dashboard') }}" class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">Dashboard</a>
+      <a href="{{ url_for('sudoku_page') }}" class="nav-link {% if request.endpoint == 'sudoku_page' %}active{% endif %}">Sudoku</a>
+      <a href="{{ url_for('maze_page') }}" class="nav-link {% if request.endpoint == 'maze_page' %}active{% endif %}">Maze</a>
+      <a href="{{ url_for('tictactoe_page') }}" class="nav-link {% if request.endpoint == 'tictactoe_page' %}active{% endif %}">Tic-Tac-Toe</a>
+      <a href="{{ url_for('hanoi_page') }}" class="nav-link {% if request.endpoint == 'hanoi_page' %}active{% endif %}">Hanoi</a>
+      <a href="{{ url_for('eight_puzzle_page') }}" class="nav-link {% if request.endpoint == 'eight_puzzle_page' %}active{% endif %}">8-Puzzle</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="xp-pill" title="Total AI Puzzles Solved">
+        <span class="xp-dot"></span>
+        <span id="global-solved-count">0</span> Solved
+      </div>
+      <button id="theme-toggle" class="icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">
+        <span class="theme-icon-dark">☀️</span>
+        <span class="theme-icon-light">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

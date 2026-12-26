@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — AI Brain Solver{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+  <div class="section-header">
+    <div>
+      <h1 class="page-title">AI Puzzle &amp; Game Studio</h1>
+      <p class="page-subtitle">Select an interactive module to play, experiment, and inspect AI algorithms.</p>
+    </div>
+  </div>
+
+  <div class="stats-strip" id="dashboard-stats">
+    <div class="stat-box">
+      <span class="stat-label">Total Solved</span>
+      <span class="stat-value" id="stat-total">0</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">Sudoku</span>
+      <span class="stat-value" id="stat-sudoku">0</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">Mazes</span>
+      <span class="stat-value" id="stat-maze">0</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">Tic-Tac-Toe Wins</span>
+      <span class="stat-value" id="stat-ttt">0</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">Hanoi &amp; 8-Puzzle</span>
+      <span class="stat-value" id="stat-other">0</span>
+    </div>
+  </div>
+
+  <div class="game-cards-grid">
+    <a class="game-card" href="{{ url_for('sudoku_page') }}">
+      <div class="card-top">
+        <span class="card-emoji">🔢</span>
+        <span class="card-tag">MRV Backtracking</span>
+      </div>
+      <h3>AI Sudoku Solver</h3>
+      <p>Generate Easy, Medium, or Hard puzzles, get smart hints, detect conflicts live, and animate the solver.</p>
+      <div class="card-footer">
+        <span class="card-cta">Open Module →</span>
+      </div>
+    </a>
+
+    <a class="game-card" href="{{ url_for('maze_page') }}">
+      <div class="card-top">
+        <span class="card-emoji">🧭</span>
+        <span class="card-tag">A* / BFS / DFS / Dijkstra</span>
+      </div>
+      <h3>AI Maze Pathfinder</h3>
+      <p>Draw custom walls, generate braided or perfect mazes, and watch search algorithms explore in real time.</p>
+      <div class="card-footer">
+        <span class="card-cta">Open Module →</span>
+      </div>
+    </a>
+
+    <a class="game-card" href="{{ url_for('tictactoe_page') }}">
+      <div class="card-top">
+        <span class="card-emoji">⚔️</span>
+        <span class="card-tag">Minimax + α-β Pruning</span>
+      </div>
+      <h3>Tic-Tac-Toe AI</h3>
+      <p>Battle an AI across 3×3, 4×4, or 5×5 grids with Easy, Medium, and Unbeatable difficulty levels.</p>
+      <div class="card-footer">
+        <span class="card-cta">Open Module →</span>
+      </div>
+    </a>
+
+    <a class="game-card" href="{{ url_for('hanoi_page') }}">
+      <div class="card-top">
+        <span class="card-emoji">🗼</span>
+        <span class="card-tag">Recursive Optimal</span>
+      </div>
+      <h3>Towers of Hanoi</h3>
+      <p>Play manually with rule enforcement or step through the optimal 2ⁿ − 1 recursive AI solution.</p>
+      <div class="card-footer">
+        <span class="card-cta">Open Module →</span>
+      </div>
+    </a>
+
+    <a class="game-card card-featured" href="{{ url_for('eight_puzzle_page') }}">
+      <div class="card-top">
+        <span class="card-emoji">🧩</span>
+        <span class="card-tag">A* Manhattan Heuristic</span>
+      </div>
+      <h3>8-Puzzle AI Solver</h3>
+      <p>Slide tiles with mouse or arrow keys, track Manhattan distance live, and watch A* find the shortest path.</p>
+      <div class="card-footer">
+        <span class="card-cta">New Module →</span>
+      </div>
+    </a>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.AIBrain) return;
+  const s = window.AIBrain.getStats();
+  document.getElementById('stat-total').textContent = s.totalSolved || 0;
+  document.getElementById('stat-sudoku').textContent = s.sudokuSolved || 0;
+  document.getElementById('stat-maze').textContent = s.mazesSolved || 0;
+  document.getElementById('stat-ttt').textContent = s.tttWins || 0;
+  document.getElementById('stat-other').textContent = (s.hanoiSolved || 0) + (s.eightPuzzleSolved || 0);
+});
+</script>
+{% endblock %}

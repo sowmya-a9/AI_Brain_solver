@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Towers of Hanoi — AI Brain Solver{% endblock %}
+
+{% block content %}
+<div class="game-shell">
+  <div class="game-header">
+    <div>
+      <h2>🗼 Towers of Hanoi Studio</h2>
+      <p>Play manually by clicking pegs (source → destination) or watch the optimal recursive AI solver step by step.</p>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-glass">← Dashboard</a>
+  </div>
+
+  <div class="control-bar">
+    <div class="ctrl-group">
+      <label for="num-disks">Disks (1–8):</label>
+      <input type="number" id="num-disks" min="1" max="8" value="4" style="width:68px">
+    </div>
+    <div class="ctrl-group">
+      <label for="hanoi-speed">AI Speed:</label>
+      <select id="hanoi-speed">
+        <option value="180">Fast</option>
+        <option value="380" selected>Medium</option>
+        <option value="700">Slow</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" id="start-hanoi">🤖 AI Auto-Solve</button>
+    <button class="btn btn-glass" id="pause-hanoi" disabled>⏸ Pause</button>
+    <button class="btn btn-glass" id="step-hanoi">⏭ Step AI</button>
+    <button class="btn btn-danger" id="reset-hanoi">🔄 Reset</button>
+  </div>
+
+  <div class="telemetry-bar">
+    <div class="telemetry-item">
+      <span class="telemetry-label">Your / AI Moves</span>
+      <span class="telemetry-val" id="hanoi-moves">0</span>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-label">Optimal Moves (2ⁿ − 1)</span>
+      <span class="telemetry-val" id="hanoi-optimal">15</span>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-label">Mode</span>
+      <span class="telemetry-val" id="hanoi-mode">Manual Play</span>
+    </div>
+  </div>
+
+  <div class="hanoi-stage">
+    <div class="hanoi-container">
+      <div class="peg" id="pegA" data-peg="A"><span class="peg-label">Peg A (Start)</span></div>
+      <div class="peg" id="pegB" data-peg="B"><span class="peg-label">Peg B (Aux)</span></div>
+      <div class="peg" id="pegC" data-peg="C"><span class="peg-label">Peg C (Goal)</span></div>
+    </div>
+  </div>
+
+  <div class="move-log" id="hanoi-log">Click a peg to pick up its top disk, or click "AI Auto-Solve".</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/hanoi.js') }}"></script>
+{% endblock %}

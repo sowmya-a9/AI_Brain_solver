@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Tic-Tac-Toe AI — AI Brain Solver{% endblock %}
+
+{% block content %}
+<div class="game-shell">
+  <div class="game-header">
+    <div>
+      <h2>⚔️ Tic-Tac-Toe AI Arena</h2>
+      <p>Challenge Minimax with α-β Pruning across 3×3, 4×4, and 5×5 boards.</p>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-glass">← Dashboard</a>
+  </div>
+
+  <div class="control-bar">
+    <div class="ctrl-group">
+      <label for="ttt-size">Board:</label>
+      <select id="ttt-size">
+        <option value="3" selected>3×3</option>
+        <option value="4">4×4</option>
+        <option value="5">5×5</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <label for="ttt-difficulty">AI Difficulty:</label>
+      <select id="ttt-difficulty">
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="hard" selected>Unbeatable (α-β)</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <label for="ttt-player">AI Plays As:</label>
+      <select id="ttt-player">
+        <option value="O" selected>O (You go 1st)</option>
+        <option value="X">X (AI goes 1st)</option>
+      </select>
+    </div>
+    <button class="btn btn-glass" id="ttt-undo">↩ Undo</button>
+    <button class="btn btn-primary" id="ttt-reset">🔄 New Round</button>
+  </div>
+
+  <div class="telemetry-bar">
+    <div class="telemetry-item">
+      <span class="telemetry-label">Your Wins</span>
+      <span class="telemetry-val" id="score-human">0</span>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-label">Draws</span>
+      <span class="telemetry-val" id="score-draw">0</span>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-label">AI Wins</span>
+      <span class="telemetry-val" id="score-ai">0</span>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-label">AI Nodes Evaluated</span>
+      <span class="telemetry-val" id="ttt-nodes">—</span>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-label">AI Think Time</span>
+      <span class="telemetry-val" id="ttt-time">—</span>
+    </div>
+  </div>
+
+  <div class="ttt-layout">
+    <div class="ttt-turn-banner" id="ttt-status">Your turn (X)</div>
+    <div id="ttt-container"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/tictactoe.js') }}"></script>
+{% endblock %}

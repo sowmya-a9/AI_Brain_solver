@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}AI Sudoku Solver — AI Brain Solver{% endblock %}
+
+{% block content %}
+<div class="game-shell">
+  <div class="game-header">
+    <div>
+      <h2>🔢 AI Sudoku Solver</h2>
+      <p>Generate puzzles, play manually with live conflict detection, request hints, or watch MRV backtracking solve it.</p>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-glass">← Dashboard</a>
+  </div>
+
+  <div class="control-bar">
+    <div class="ctrl-group">
+      <label for="sudoku-diff">Difficulty:</label>
+      <select id="sudoku-diff">
+        <option value="easy">Easy</option>
+        <option value="medium" selected>Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+    </div>
+    <button class="btn btn-glass" id="gen-sudoku">🎲 New Puzzle</button>
+    <button class="btn btn-glass" id="hint-sudoku">💡 AI Hint</button>
+    <div class="ctrl-group">
+      <label>
+        <input type="checkbox" id="animate-sudoku" checked> Animate Solve
+      </label>
+    </div>
+    <button class="btn btn-primary" id="solve-sudoku">⚡ Solve with AI</button>
+    <button class="btn btn-danger" id="clear-sudoku">🗑 Clear</button>
+  </div>
+
+  <div class="telemetry-bar">
+    <div class="telemetry-item">
+      <span class="telemetry-label">Empty Cells</span>
+      <span class="telemetry-val" id="sudoku-empty">81</span>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-label">Conflicts</span>
+      <span class="telemetry-val" id="sudoku-conflicts">0</span>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-label">AI Solve Time</span>
+      <span class="telemetry-val" id="sudoku-time">—</span>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-label">Steps Animated</span>
+      <span class="telemetry-val" id="sudoku-steps">—</span>
+    </div>
+  </div>
+
+  <div class="sudoku-wrapper">
+    <table id="sudoku-table" class="sudoku-grid"></table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/sudoku.js') }}"></script>
+{% endblock %}
